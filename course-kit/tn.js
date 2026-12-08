@@ -27,7 +27,8 @@ var C={
   {lv:3,t:"Leaving and getting help",min:10,win:"Save one number and tell one safe person one true sentence.",next:"Next: the finish line. Your certificate and your secret bonus."}
  ]};
 var KEY="tn-done-v1";
-function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return window.__tnmem||[]}}
+var MEM=false;function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){MEM=true;return window.__tnmem||[]}}
+function upTo(n){var a=[];for(var i=1;i<=n;i++)a.push(i);return a}
 function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){window.__tnmem=a}}
 var css=".tnk{font-family:'TikTok Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#141414;line-height:1.5;max-width:720px;margin:0 auto}"+
 ".tnk *{box-sizing:border-box}.tnk .card{background:#FAF2E9;border:1px solid #e3d3c2;border-radius:18px;padding:18px 20px}"+
@@ -63,12 +64,12 @@ var R={
   function paint(){var d=load(),is=d.indexOf(n)>-1;
    el.innerHTML='<div class="tnk"><div class="card">'+(is?'<button class="btn ok" data-u>✓ Mission '+n+' done</button><p class="small">Tap again to undo.</p>':'<button class="btn" data-d>✅ I did today\'s mission</button><p class="small">Even a messy version counts. Done beats perfect.</p>')+
    '<div class="badge'+(is?' on':'')+'"><div class="e">'+(lvDone(L.n)?'🏅':'⭐')+'</div><h4>'+(lvDone(L.n)?'Level '+L.n+' complete: '+L.badge+' badge':'Nice. '+d.length+' of 9 done.')+'</h4><p>'+m.next+'</p>'+dots(0)+'</div></div></div>';
-   var b=el.querySelector('[data-d]');if(b)b.onclick=function(){var d=load();if(d.indexOf(n)<0)d.push(n);save(d);confetti();paint()};
+   var b=el.querySelector('[data-d]');if(b)b.onclick=function(){var d=load();if(MEM)d=upTo(n);else if(d.indexOf(n)<0)d.push(n);save(d);confetti();paint()};
    var u=el.querySelector('[data-u]');if(u)u.onclick=function(){save(load().filter(function(x){return x!==n}));paint()};}
   paint()},
- map:function(el){var d=load();var h='<div class="tnk"><div class="card"><div class="top"><span class="pill r">Your quest map</span><span class="pill">'+d.length+' of 9 done</span></div>';
+ map:function(el){var d=load();var h='<div class="tnk"><div class="card"><div class="top"><span class="pill r">Your quest map</span><span class="pill">'+(MEM?'9 missions · about 10 min each':d.length+' of 9 done')+'</span></div>'+(MEM?'<p class="small" style="text-align:left;margin:0">One mission a day. Each mission page lights up your dots as you finish it.</p>':'');
   C.levels.forEach(function(L){var ms=C.missions.map(function(m,i){return[m,i+1]}).filter(function(x){return x[0].lv===L.n});var all=ms.every(function(x){return d.indexOf(x[1])>-1});
-   h+='<p style="margin:12px 0 6px;font-weight:700">'+L.emoji+' Level '+L.n+': '+L.name+(all?' · 🏅 '+L.badge:'')+'</p>';ms.forEach(function(x){h+='<div style="padding:4px 0 4px 6px">'+(d.indexOf(x[1])>-1?'✅':'⬜️')+' Mission '+x[1]+': '+x[0].t+' <span style="color:#6a5d54;font-size:14px">· '+x[0].min+' min</span></div>'})});
+   h+='<p style="margin:12px 0 6px;font-weight:700">'+L.emoji+' Level '+L.n+': '+L.name+(all?' · 🏅 '+L.badge:'')+'</p>';ms.forEach(function(x){h+='<div style="padding:4px 0 4px 6px">'+(MEM?'🎯':(d.indexOf(x[1])>-1?'✅':'⬜️'))+' Mission '+x[1]+': '+x[0].t+' <span style="color:#6a5d54;font-size:14px">· '+x[0].min+' min</span></div>'})});
   h+='<p style="margin:14px 0 0">🏁 Finish line: certificate + secret bonus</p></div></div>';el.innerHTML=h},
  cert:function(el){el.innerHTML='<div class="tnk"><div class="card"><p class="win"><b>Your certificate</b>Type your name the way you want it on your certificate.</p><input data-n placeholder="Your name" maxlength="40"><button class="btn" data-g>🎓 Make my certificate</button><canvas data-c width="1600" height="1130" style="display:none"></canvas><p class="small" data-h style="display:none">Press and hold (phone) or right-click (computer) to save it. Share it and tag @itsmeolivialee if you like.</p></div></div>';
   el.querySelector('[data-g]').onclick=function(){var nm=(el.querySelector('[data-n]').value||'').trim()||'A brave, kind person';var c=el.querySelector('[data-c]'),x=c.getContext('2d'),W=1600,H=1130;
