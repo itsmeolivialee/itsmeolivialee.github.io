@@ -3,6 +3,18 @@
 var C={
  course:"Too Nice to Notice",
  levels:[{n:1,name:"Spot it",emoji:"🔍",badge:"Noticer"},{n:2,name:"Say it",emoji:"💬",badge:"Calm Voice"},{n:3,name:"Stay safe",emoji:"🚪",badge:"Door Keeper"}],
+
+ quiz:[
+  {q:"He says: “You're being so intense right now.” Which move is that?",o:["Deny","Attack","Reverse"],a:1,why:"It goes after your tone, not the topic. Two words in your head: “that's the attack.”"},
+  {q:"You said no to Sunday dinner. Mom says: “After everything I've done for you.” Whose guilt is it?",o:["Real: I did something wrong","Borrowed: I just said no"],a:1,why:"Saying no to a request is not a wrong. It's a no. That guilt was handed to you."},
+  {q:"Why keep a tiny “What I Know” note?",o:["To prove them wrong later","As a handrail for my own memory","To post it online"],a:1,why:"It's for you, not for winning. When someone says “that never happened,” you can see it in your own words."},
+  {q:"Which one is a calm line?",o:["“You ALWAYS do this!”","“I hear that, and I still want to talk about Saturday.”","“Fine. Whatever.”"],a:1,why:"Short, true, no attack. You can say it once, then again, like a broken record."},
+  {q:"BIFF stands for…",o:["Brief, Informative, Friendly, Firm","Bold, Intense, Fast, Final","Breathe, Ignore, Forget, Forgive"],a:0,why:"Three sentences or fewer. Facts, warmth, and a clear ending."},
+  {q:"Which boundary has a consequence YOU control?",o:["“If you yell, you have to apologize.”","“If the yelling starts, I'll end the call and try again tomorrow.”","“You need to stop yelling.”"],a:1,why:"A boundary is what you will do. You can't make them apologize, but you can end the call."},
+  {q:"The 20-minute door works best when…",o:["You invent it in the middle of a fight","You planned your break line, your place and your return time","You leave without a word"],a:1,why:"Saying when you'll be back makes it a pause, not a punishment."},
+  {q:"Which one points to a pattern, not normal conflict?",o:["You both snap sometimes on bad days","The same thing, mostly one way, again and again","One really bad argument"],a:1,why:"Normal conflict goes both ways. A pattern mostly goes one way and keeps coming back."},
+  {q:"If someone has ever scared you, what comes first?",o:["Your calm line","Getting safe","Winning the argument"],a:1,why:"Safety comes before any script. Always."}
+ ],
  missions:[
   {lv:1,t:"The name-it pause",min:12,win:"Name one move in two words, in your head.",next:"Tomorrow: sort guilt into two piles, real or borrowed."},
   {lv:1,t:"Guilt as a lever",min:10,win:"Sort two guilt lines: R (real) or B (borrowed).",next:"Tomorrow: a tiny note that keeps your memory steady."},
@@ -39,6 +51,11 @@ function dots(cur){var d=load(),h='<div class="dots">';C.missions.forEach(functi
 function lvDone(lv){var d=load();return C.missions.every(function(m,i){return m.lv!==lv||d.indexOf(i+1)>-1})}
 function lvOf(n){return C.levels[C.missions[n-1].lv-1]}
 var R={
+ quiz:function(el,n){var z=C.quiz[n-1];if(!z)return;var h='<div class="tnk"><div class="card"><p class="win"><b>⚡ 10-second check</b>'+z.q+'</p>';
+  z.o.forEach(function(o,i){h+='<button class="btn ok" data-i="'+i+'" style="background:#fff;color:#141414;border:2px solid #e3d3c2;box-shadow:none;font-weight:500;font-size:16px;text-align:left;margin:0 0 8px">'+o+'</button>'});
+  el.innerHTML=h+'<p class="small" data-r style="text-align:left;font-size:16px;color:#141414"></p></div></div>';
+  el.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-i'),ok=i===z.a;el.querySelectorAll('[data-i]').forEach(function(x){var j=+x.getAttribute('data-i');x.style.borderColor=j===z.a?'#2e7d32':(j===i?'#951415':'#e3d3c2');x.style.background=j===z.a?'#e8f5e9':'#fff'});
+   el.querySelector('[data-r]').innerHTML=(ok?'✅ <b>Yes!</b> ':'💛 <b>Close.</b> ')+z.why;if(ok)confetti()}})},
  mission:function(el,n){var m=C.missions[n-1],L=lvOf(n),done=load().length;
   el.innerHTML='<div class="tnk"><div class="card"><div class="top"><span class="pill r">'+L.emoji+' Level '+L.n+': '+L.name+'</span><span class="pill">Mission '+n+' of 9</span><span class="pill">⏱ about '+m.min+' min</span></div>'+
   '<p class="win"><b>Today\'s win</b>'+m.win+'</p>'+dots(n)+'<p class="small" style="text-align:left">'+done+' of 9 missions done. One a day is perfect.</p></div></div>'},
