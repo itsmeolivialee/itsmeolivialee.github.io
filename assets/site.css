@@ -1,0 +1,64 @@
+@font-face{font-family:Adv;src:url(/assets/adv.otf) format('opentype');font-display:swap}
+:root{--red:#951415;--cream:#FAF2E9;--blush:#F3E2D6;--ink:#141414;--muted:#6a5d54;--line:#e3d3c2}
+*{box-sizing:border-box}
+html{background:var(--cream)}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 18px/1.6 'TikTok Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.narrow{max-width:720px;margin:0 auto}
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:rgba(250,242,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{font-family:Adv,Georgia,serif;font-size:28px;text-decoration:none;color:var(--ink)!important;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.tabs a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:16px}
+.tabs a:hover{background:var(--blush)}
+.tabs a.on{background:var(--ink);color:var(--cream)}
+@media(max-width:620px){.nav .wrap{flex-direction:column;height:auto;padding-top:10px;padding-bottom:8px;gap:6px}.logo{font-size:24px}.tabs a{padding:6px 11px;font-size:15px}}
+/* type */
+h1,h2,h3{font-family:Adv,Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 14px;letter-spacing:-.01em}
+h1{font-size:clamp(40px,8vw,72px)}
+h2{font-size:clamp(30px,5vw,46px)}
+h3{font-size:26px}
+.kick{font-family:'Reenie Beanie',cursive;font-size:30px;color:var(--red);margin:0 0 4px;line-height:1}
+.lead{font-size:clamp(19px,2.4vw,22px);color:#2b2522}
+.muted{color:var(--muted)}
+.sig{font-family:'Reenie Beanie',cursive;font-size:44px;line-height:1;color:var(--ink);margin:10px 0 0}
+section{padding:72px 0}
+.band{background:var(--blush)}
+.white{background:#fff}
+/* hero */
+.hero{padding:64px 0 56px}
+.hero .grid{display:grid;gap:36px;align-items:center}
+@media(min-width:860px){.hero .grid{grid-template-columns:1.15fr .85fr}}
+.hero .ph{border-radius:24px;box-shadow:0 18px 40px rgba(34,5,5,.15);aspect-ratio:1/1;object-fit:cover;width:100%;max-width:420px;margin:0 auto}
+.btn{display:inline-block;background:var(--red);color:#fff!important;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:12px;box-shadow:0 6px 16px rgba(149,20,21,.22)}
+.btn:hover{background:#7a1011}
+.btn.ghost{background:transparent;color:var(--ink)!important;border:2px solid var(--ink);box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+/* cards */
+.cards{display:grid;gap:22px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
+.card .pic{background:var(--blush);padding:18px}
+.card .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .tagline{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--red)}
+.card .go{margin-top:auto;font-weight:700;color:var(--red)}
+.card.soon{opacity:.75}
+.card.soon .pic{display:flex;align-items:center;justify-content:center;min-height:200px;font-family:'Reenie Beanie',cursive;font-size:40px;color:var(--muted)}
+/* pillars */
+.pillars{display:grid;gap:16px;margin-top:24px}
+@media(min-width:760px){.pillars{grid-template-columns:repeat(2,1fr)}}
+.pillar{background:#fff;border-radius:16px;padding:20px 22px;border:1px solid var(--line)}
+.pillar b{display:block;font-size:19px;margin-bottom:4px}
+/* contact */
+.contact{display:grid;gap:16px}
+@media(min-width:760px){.contact{grid-template-columns:repeat(2,1fr)}}
+.contact a{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;text-decoration:none}
+.contact a:hover{border-color:var(--ink)}
+.contact .em{font-size:28px;display:block;margin-bottom:6px}
+.contact b{display:block;font-size:19px}
+footer{padding:36px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{text-decoration:none}
