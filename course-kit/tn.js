@@ -36,6 +36,7 @@ var css=".tnk{font-family:'TikTok Sans',system-ui,-apple-system,'Segoe UI',sans-
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 function confetti(){var cols=["#951415","#DD202F","#DC898B","#141414","#FAF2E9","#f2c14e"];for(var i=0;i<70;i++){var p=document.createElement("i");p.className="tnconf";p.style.left=Math.random()*100+"vw";p.style.background=cols[i%cols.length];p.style.animationDelay=(Math.random()*.6)+"s";p.style.borderRadius=Math.random()>.5?"50%":"2px";document.body.appendChild(p);setTimeout(function(x){return function(){x.remove()}}(p),3200)}}
 function dots(cur){var d=load(),h='<div class="dots">';C.missions.forEach(function(m,i){if(i&&C.missions[i-1].lv!==m.lv)h+='<span class="sep"></span>';var k=i+1;h+='<span class="dot'+(d.indexOf(k)>-1?' d':'')+(k===cur?' now':'')+'" title="'+m.t+'">'+(d.indexOf(k)>-1?'✓':k)+'</span>'});return h+'</div>'}
+function lvDone(lv){var d=load();return C.missions.every(function(m,i){return m.lv!==lv||d.indexOf(i+1)>-1})}
 function lvOf(n){return C.levels[C.missions[n-1].lv-1]}
 var R={
  mission:function(el,n){var m=C.missions[n-1],L=lvOf(n),done=load().length;
@@ -44,7 +45,7 @@ var R={
  done:function(el,n){var m=C.missions[n-1],L=lvOf(n),last=(n===9||C.missions[n].lv!==m.lv);
   function paint(){var d=load(),is=d.indexOf(n)>-1;
    el.innerHTML='<div class="tnk"><div class="card">'+(is?'<button class="btn ok" data-u>✓ Mission '+n+' done</button><p class="small">Tap again to undo.</p>':'<button class="btn" data-d>✅ I did today\'s mission</button><p class="small">Even a messy version counts. Done beats perfect.</p>')+
-   '<div class="badge'+(is?' on':'')+'"><div class="e">'+(last?'🏅':'⭐')+'</div><h4>'+(last?'Level '+L.n+' complete: '+L.badge+' badge':'Nice. '+d.length+' of 9 done.')+'</h4><p>'+m.next+'</p>'+dots(0)+'</div></div></div>';
+   '<div class="badge'+(is?' on':'')+'"><div class="e">'+(lvDone(L.n)?'🏅':'⭐')+'</div><h4>'+(lvDone(L.n)?'Level '+L.n+' complete: '+L.badge+' badge':'Nice. '+d.length+' of 9 done.')+'</h4><p>'+m.next+'</p>'+dots(0)+'</div></div></div>';
    var b=el.querySelector('[data-d]');if(b)b.onclick=function(){var d=load();if(d.indexOf(n)<0)d.push(n);save(d);confetti();paint()};
    var u=el.querySelector('[data-u]');if(u)u.onclick=function(){save(load().filter(function(x){return x!==n}));paint()};}
   paint()},
