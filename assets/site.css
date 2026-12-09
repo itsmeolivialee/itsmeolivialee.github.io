@@ -21,10 +21,10 @@ h1,h2,h3{font-family:Adv,Georgia,serif;font-weight:400;line-height:1.08;margin:0
 h1{font-size:clamp(40px,8vw,72px)}
 h2{font-size:clamp(30px,5vw,46px)}
 h3{font-size:26px}
-.kick{font-family:'Reenie Beanie',cursive;font-size:30px;color:var(--red);margin:0 0 4px;line-height:1}
+.kick{font-family:'Reenie Beanie',cursive;font-size:42px;color:var(--red);margin:0 0 4px;line-height:1}
 .lead{font-size:clamp(19px,2.4vw,22px);color:#2b2522}
 .muted{color:var(--muted)}
-.sig{font-family:'Reenie Beanie',cursive;font-size:44px;line-height:1;color:var(--ink);margin:10px 0 0}
+.sig{font-family:'Reenie Beanie',cursive;font-size:64px;line-height:1;color:var(--ink);margin:10px 0 0}
 section{padding:72px 0}
 .band{background:var(--blush)}
 .white{background:#fff}
@@ -46,7 +46,7 @@ section{padding:72px 0}
 .card .tagline{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--red)}
 .card .go{margin-top:auto;font-weight:700;color:var(--red)}
 .card.soon{opacity:.75}
-.card.soon .pic{display:flex;align-items:center;justify-content:center;min-height:200px;font-family:'Reenie Beanie',cursive;font-size:40px;color:var(--muted)}
+.card.soon .pic{display:flex;align-items:center;justify-content:center;min-height:200px;font-family:'Reenie Beanie',cursive;font-size:56px;color:var(--muted)}
 /* pillars */
 .pillars{display:grid;gap:16px;margin-top:24px}
 @media(min-width:760px){.pillars{grid-template-columns:repeat(2,1fr)}}

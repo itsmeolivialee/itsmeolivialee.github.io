@@ -402,7 +402,7 @@ var css=".tnp{font-family:'TikTok Sans',system-ui,-apple-system,'Segoe UI',sans-
 ".tnp *{box-sizing:border-box}.tnp button{font-family:inherit;cursor:pointer}"+
 ".tnp :focus-visible{outline:3px solid #141414;outline-offset:2px}"+
 ".tnp .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;flex-wrap:wrap}"+
-".tnp .kick{font-family:'Reenie Beanie',cursive;font-size:28px;line-height:1;color:#951415}"+
+".tnp .kick{font-family:'Reenie Beanie',cursive;font-size:40px;line-height:1;color:#951415}"+
 ".tnp .exit{min-height:44px;border-radius:999px;border:2px solid #141414;background:#fff;color:#141414;font-weight:700;font-size:15px;padding:8px 14px}"+
 ".tnp .card{background:#FAF2E9;border:1px solid #e3d3c2;border-radius:18px;padding:18px}"+
 ".tnp h3{font-family:Adv,Advercase,Georgia,serif;font-weight:400;font-size:26px;line-height:1.1;margin:0 0 8px}"+
