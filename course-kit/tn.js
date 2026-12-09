@@ -2,7 +2,7 @@
 (function(){
 var C={
  course:"Too Nice to Notice",
- levels:[{n:1,name:"Spot it",emoji:"🔍",badge:"Noticer"},{n:2,name:"Say it",emoji:"💬",badge:"Calm Voice"},{n:3,name:"Stay safe",emoji:"🚪",badge:"Door Keeper"}],
+ levels:[{n:1,name:"Notice it",emoji:"🔍",badge:"Noticer"},{n:2,name:"Say it",emoji:"💬",badge:"Calm Voice"},{n:3,name:"Stay safe",emoji:"🚪",badge:"Door Keeper"}],
 
  quiz:[
   {q:"He says: “You're being so intense right now.” Which move is that?",o:["Deny","Attack","Reverse"],a:1,why:"It goes after your tone, not the topic. Two words in your head: “that's the attack.”"},
@@ -16,15 +16,15 @@ var C={
   {q:"If someone has ever scared you, what comes first?",o:["Your calm line","Getting safe","Winning the argument"],a:1,why:"Safety comes before any script. Always."}
  ],
  missions:[
-  {lv:1,t:"The name-it pause",min:12,win:"Name one move in two words, in your head.",next:"Tomorrow: sort guilt into two piles, real or borrowed."},
-  {lv:1,t:"Guilt as a lever",min:10,win:"Sort two guilt lines: R (real) or B (borrowed).",next:"Tomorrow: a tiny note that keeps your memory steady."},
-  {lv:1,t:"Memory erasers",min:10,win:"Start your “What I Know” note with one line.",next:"Level 2 starts: you write your one calm line."},
-  {lv:2,t:"The one calm line",min:12,win:"Write your line (under 20 words) and say it out loud twice.",next:"Tomorrow: a 3-sentence reply for the text you dread."},
-  {lv:2,t:"BIFF for the scary text",min:12,win:"Draft one BIFF reply, 3 sentences or fewer.",next:"Tomorrow: one boundary you can actually keep."},
-  {lv:2,t:"A boundary you control",min:10,win:"Write one boundary + what you will do.",next:"Level 3 starts: your 20-minute door."},
-  {lv:3,t:"The 20-minute door",min:10,win:"Write your break line, your place and your return time.",next:"Tomorrow: how to tell a rough patch from a pattern."},
-  {lv:3,t:"When a line is not enough",min:12,win:"Fill in the pattern checklist for one relationship.",next:"Last mission: your plan, your person, your place."},
-  {lv:3,t:"Leaving and getting help",min:10,win:"Save one number and tell one safe person one true sentence.",next:"Next: the finish line. Your certificate and your secret bonus."}
+  {lv:1,t:"Spot the exact second it flipped (quick win)",min:12,win:"Name one move in two words, in your head.",next:"Tomorrow: sort guilt into two piles, real or borrowed."},
+  {lv:1,t:"Know if this sorry is really yours",min:10,win:"Sort two guilt lines: R (real) or B (borrowed).",next:"Tomorrow: a tiny note that keeps your memory steady."},
+  {lv:1,t:"Trust your own memory again",min:10,win:"Start your “What I Know” note with one line.",next:"Level 2 starts: you write your one calm line."},
+  {lv:2,t:"Write your one calm line (20 words)",min:12,win:"Write your line (under 20 words) and say it out loud twice.",next:"Tomorrow: a 3-sentence reply for the text you dread."},
+  {lv:2,t:"Answer the 11pm text in 3 sentences",min:12,win:"Draft one BIFF reply, 3 sentences or fewer.",next:"Tomorrow: one boundary you can actually keep."},
+  {lv:2,t:"Set a boundary you'll actually keep",min:10,win:"Write one boundary + what you will do.",next:"Level 3 starts: your 20-minute door."},
+  {lv:3,t:"Step out for 20 minutes, come back calm",min:10,win:"Write your break line, your place and your return time.",next:"Tomorrow: how to tell a rough patch from a pattern."},
+  {lv:3,t:"Rough patch or pattern? The 12-box check",min:12,win:"Fill in the pattern checklist for one relationship.",next:"Last mission: your plan, your person, your place."},
+  {lv:3,t:"Leave safely: 3 things to set up now",min:10,win:"Save one number and tell one safe person one true sentence.",next:"Next: the finish line. Your certificate and your secret bonus."}
  ]};
 var KEY="tn-done-v1";
 var MEM=false;function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){MEM=true;return window.__tnmem||[]}}
